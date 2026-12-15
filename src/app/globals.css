@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* One ground, one ink, one accent. */
+:root {
+  --paper: #fbfbf9;
+  --ink: #111111;
+  --soft: #5c5c58; /* secondary text, 6.4:1 on paper */
+  --line: #e4e4df;
+  --blue: #2a2aff;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-blue: var(--blue);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  scrollbar-color: var(--ink) var(--paper);
+  caret-color: var(--blue);
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+::selection {
+  background: var(--blue);
+  color: var(--paper);
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+a:active,
+button:active {
+  transform: scale(0.97);
+  transition: transform 120ms var(--ease-out);
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Type roles */
+.display {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.accent {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Underline that draws in on hover; stays drawn for the current page */
+.draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 300ms var(--ease-out);
+}
+.draw:hover,
+.draw[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
+/* ---------- Cursor (mouse only) ---------- */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+.cursor {
+  display: none;
+}
+.has-cursor .cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 999px;
+  background: var(--ink);
+  opacity: 0;
+  transition: width 350ms var(--ease-out), height 350ms var(--ease-out), margin 350ms var(--ease-out),
+    background-color 200ms ease, opacity 200ms ease;
+}
+.has-cursor .cursor.is-on {
+  opacity: 1;
+}
+.cursor span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--paper);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.cursor.is-link {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  background: var(--blue);
+}
+.cursor.is-label {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  background: var(--blue);
+}
+.cursor.is-label span {
+  opacity: 1;
+}
+/* Over the hero headline it becomes a lens that inverts the type */
+.cursor.is-lens {
+  width: 168px;
+  height: 168px;
+  margin: -84px 0 0 -84px;
+  background: #fff;
+  mix-blend-mode: difference;
+}
+
+/* ---------- Entrance (hero only) ---------- */
+.rise {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: rise 900ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 80ms + 100ms);
+}
+@keyframes rise {
+  to {
+    transform: none;
+  }
+}
+.fade {
+  opacity: 0;
+  animation: fade 900ms var(--ease-out) 600ms forwards;
+}
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* One serif-italic phrase per heading carries the accent */
+.display em {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--blue);
+}

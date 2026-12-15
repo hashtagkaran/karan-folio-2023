@@ -1,70 +1,51 @@
-# Getting Started with Create React App
+# hashtagkaran.com
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The new portfolio, repositioned around Karan as a founder and creator. Content is
+ported from the 2023 React site (kept in `legacy/` for reference) and the May 2024
+resume. Vercel builds the Next.js app at the repo root (`vercel.json` sets the
+framework).
 
-## Available Scripts
+## Run it
 
-In the project directory, you can run:
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+```
 
-### `npm start`
+Next.js 16 (App Router, TypeScript, Tailwind CSS 4, Cache Components on).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Where things live
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Path | What |
+| --- | --- |
+| `src/content/` | All personal content as typed data. Edit copy here, not in pages. |
+| `src/content/profile.ts` | Name, headline, bio, stats, SEO |
+| `src/content/ventures.ts` | 2MP Club, JavaScriptCode, Figma plugin/assets, Dodie.in, icon pack |
+| `src/content/projects.ts` | Case studies (`/work/[slug]`) |
+| `src/content/experience.ts` | Roles, education, skills |
+| `src/content/socials.ts` | Social links and newsletter |
+| `src/components/` | Header, Footer, Hero, Section bands, Shop, cards and lists |
+| `src/components/fx/` | Motion: custom cursor + trail, marquee strips, magnetic hover, tilt, reveal, count-up, hover image list, spinning badge |
+| `src/content/shop.ts` | Products for the shop. Add items here and the Shop band switches from "dropping soon" to a product grid |
+| `src/app/` | Pages: `/`, `/work`, `/work/[slug]`, `/about`, `/contact` |
+| `src/app/globals.css` | Colour tokens (blue, orange, ink, paper), cursor and animation CSS |
+| `public/img/` | Images copied from the old site |
 
-### `npm test`
+See `CONTENT.md` for everything that was extracted, and the gaps still to fill.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Design notes
 
-### `npm run build`
+- Type: Anton (display) + Inter Tight (body), via `next/font`.
+- Palette: electric blue `#2a2aff`, orange `#ff5a1f`, ink, white.
+- All motion is off for `prefers-reduced-motion`; the custom cursor only runs on mouse devices.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Photography (Pexels)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Photos are shown straight from Pexels' image servers; nothing is downloaded.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **Add or reorder photos:** edit `src/content/photos.ts`. Paste the photo's Pexels page link
+  (`https://www.pexels.com/photo/...-12345678/`) and a short description. That's it.
+- **Optional, automatic:** put photos in a Pexels collection, get a key at https://www.pexels.com/api/,
+  and set `PEXELS_API_KEY` (and `PEXELS_COLLECTION_ID`) in `.env.local`. The site then pulls that
+  collection (cached for an hour) and falls back to the list if anything fails.
