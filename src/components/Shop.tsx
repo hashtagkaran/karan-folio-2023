@@ -7,12 +7,12 @@ const newsletter = socials.find((s) => s.kind === "newsletter")!;
 /** Shop. Shows what's coming until products.ts has items. */
 export function Shop() {
   return (
-    <Section id="shop" title={<>The <em>shop</em></>} note="Tools, assets and templates I make for designers and builders.">
+    <Section id="shop" tone="lime" title={<>The <em>shop</em></>} note="Tools, assets and templates I make for designers and builders.">
       {products.length > 0 ? (
         <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => (
             <a key={p.slug} href={p.href} target="_blank" rel="noopener noreferrer" data-cursor="Buy" className="group block">
-              <div className="relative aspect-square overflow-hidden rounded-lg bg-line">
+              <div className="relative aspect-square overflow-hidden rounded-lg bg-ink/10">
                 {p.image && (
                   <Image
                     src={p.image}
@@ -40,7 +40,7 @@ export function Shop() {
             href={newsletter.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border border-ink px-6 font-medium transition-colors duration-200 hover:bg-ink hover:text-paper"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border border-ink px-6 font-medium transition-colors duration-200 hover:bg-ink hover:text-lime"
           >
             Get notified
           </a>

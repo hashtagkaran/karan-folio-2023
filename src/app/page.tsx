@@ -4,7 +4,7 @@ import { Hero } from "@/components/Hero";
 import { VentureList } from "@/components/VentureList";
 import { Connect } from "@/components/Connect";
 import { Shop } from "@/components/Shop";
-import { Marquee } from "@/components/fx/Marquee";
+import { Tapes } from "@/components/fx/Tapes";
 import { HoverList } from "@/components/fx/HoverList";
 import { AboutMe } from "@/components/AboutMe";
 import { Photography } from "@/components/Photography";
@@ -14,11 +14,11 @@ export default function Home() {
     <>
       <Hero />
 
-      <Marquee items={profile.marquee} className="border-y border-line" speed={0.7} />
+      <Tapes a={profile.marquee} b={profile.tape} />
 
       <AboutMe />
 
-      <Section title={<>Selected <em>work</em></>} note="Web and mobile products I've designed, from concept to launch.">
+      <Section tone="dark" title={<>Selected <em>work</em></>} note="Web and mobile products I've designed, from concept to launch.">
         <HoverList projects={projects} />
       </Section>
 

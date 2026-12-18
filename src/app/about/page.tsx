@@ -55,7 +55,7 @@ export default function AboutPage() {
         <VentureList />
       </Section>
 
-      <Section title={<>Where I&apos;ve <em>shipped</em></>}>
+      <Section tone="dark" title={<>Where I&apos;ve <em>shipped</em></>}>
         <ExperienceList />
       </Section>
 
@@ -76,7 +76,7 @@ export default function AboutPage() {
             <ul className="mt-3 space-y-4 text-soft">
               {education.map((e) => (
                 <li key={e.school}>
-                  <span className="block text-ink">{e.qualification}</span>
+                  <span className="block text-fg">{e.qualification}</span>
                   {e.school}, {formatMonth(e.start).slice(-4)} to {formatMonth(e.end).slice(-4)}
                 </li>
               ))}

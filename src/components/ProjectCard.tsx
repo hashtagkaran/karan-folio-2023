@@ -5,7 +5,7 @@ import type { Project } from "@/content";
 export function ProjectCard({ project }: { project: Project }) {
   const cover = project.hero ?? project.thumb;
   return (
-    <Link href={`/work/${project.slug}`} data-cursor="View" className="group block">
+    <Link href={`/work/${project.slug}`} data-cursor="View" data-rv className="up group block">
       <div className="overflow-hidden rounded-lg bg-line">
         {cover ? (
           <Image
@@ -23,7 +23,7 @@ export function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
       <div className="mt-4 flex items-baseline justify-between gap-4">
-        <h3 className="text-xl font-semibold tracking-tight transition-colors group-hover:text-blue">{project.name}</h3>
+        <h3 className="text-xl font-semibold tracking-tight"><span className="hl">{project.name}</span></h3>
         <p className="shrink-0 text-[15px] text-soft">{project.category}</p>
       </div>
       <p className="mt-1 text-soft">{project.summary}</p>

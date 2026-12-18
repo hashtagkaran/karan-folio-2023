@@ -12,7 +12,7 @@ export function Hero() {
   ];
   return (
     <section className="flex min-h-[100svh] flex-col justify-end pb-16 pt-32 md:pb-24">
-      <Container>
+      <Container className="hero-out">
         <h1
           data-lens
           className="display text-[clamp(3rem,min(8.4vw,12.5svh),8.5rem)]"
@@ -39,7 +39,7 @@ export function Hero() {
           )}
           <Link
             href="/work"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-7 font-medium text-paper transition-colors duration-200 hover:bg-blue"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-7 font-medium text-paper transition-colors duration-200 hover:bg-lime hover:text-ink"
           >
             See the work
           </Link>

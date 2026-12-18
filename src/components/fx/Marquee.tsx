@@ -13,11 +13,13 @@ export function Marquee({
   className = "",
   speed = 1,
   reverse = false,
+  starClass = "text-lime",
 }: {
   items: readonly string[];
   className?: string;
   speed?: number;
   reverse?: boolean;
+  starClass?: string;
 }) {
   const track = useRef<HTMLDivElement>(null);
 
@@ -64,7 +66,7 @@ export function Marquee({
       {row.map((t, i) => (
         <span key={i} className="flex shrink-0 items-center">
           <span className={`px-[0.35em] ${i % 2 ? "accent" : ""}`}>{t}</span>
-          <Star className="mx-[0.3em] h-[0.36em] w-[0.36em] shrink-0 text-blue" />
+          <Star className={`mx-[0.3em] h-[0.36em] w-[0.36em] shrink-0 ${starClass}`} />
         </span>
       ))}
     </>

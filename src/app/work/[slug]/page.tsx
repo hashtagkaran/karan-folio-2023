@@ -76,8 +76,8 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       <Link href={`/work/${next.slug}`} data-cursor="Next" className="group block border-t border-line py-24 md:py-32">
         <Container>
           <p className="text-soft">Next project</p>
-          <p className="display mt-3 text-[clamp(2.75rem,7vw,6.5rem)] transition-colors duration-200 group-hover:text-blue">
-            {next.name}
+          <p className="display mt-3 text-[clamp(2.75rem,7vw,6.5rem)]">
+            <span className="hl">{next.name}</span>
           </p>
         </Container>
       </Link>

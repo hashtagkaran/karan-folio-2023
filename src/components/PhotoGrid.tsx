@@ -14,8 +14,9 @@ export function PhotoGrid({ photos }: { photos: Photo[] }) {
           target="_blank"
           rel="noopener noreferrer"
           data-cursor="Open"
-          className="group mb-6 block break-inside-avoid overflow-hidden rounded-lg"
-          style={{ backgroundColor: p.avgColor }}
+          data-rv
+          className="up group mb-6 block break-inside-avoid overflow-hidden rounded-lg"
+          style={{ backgroundColor: p.avgColor, "--i": i % 3 } as React.CSSProperties}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

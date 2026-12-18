@@ -13,12 +13,12 @@ export function MobileMenu() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="relative z-50 min-h-11 px-1 text-[15px] font-medium sm:hidden"
+        className={`relative z-50 min-h-11 px-1 text-[15px] font-medium sm:hidden ${open ? "text-ink" : ""}`}
       >
         {open ? "Close" : "Menu"}
       </button>
       <div
-        className={`fixed inset-0 z-40 flex flex-col justify-end bg-paper px-5 pb-16 transition-opacity duration-300 sm:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col justify-end bg-paper px-5 pb-16 text-ink transition-opacity duration-300 sm:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >

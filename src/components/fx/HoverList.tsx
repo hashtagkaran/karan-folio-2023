@@ -42,15 +42,15 @@ export function HoverList({ projects }: { projects: Project[] }) {
   return (
     <div onPointerLeave={() => setActive(null)}>
       <ul className="border-t border-line">
-        {projects.map((p) => (
-          <li key={p.slug} className="border-b border-line">
+        {projects.map((p, i) => (
+          <li key={p.slug} data-rv className="up border-b border-line" style={{ "--i": i } as React.CSSProperties}>
             <Link
               href={`/work/${p.slug}`}
               data-cursor="View"
               onPointerEnter={() => setActive(p)}
               className="group grid grid-cols-[1fr_auto] items-baseline gap-4 py-6 md:gap-10 md:py-8"
             >
-              <span className="display text-[clamp(2rem,4.6vw,4rem)] transition-[transform,color] duration-300 ease-[var(--ease-out)] group-hover:translate-x-3 group-hover:text-blue">
+              <span className="display text-[clamp(2rem,4.6vw,4rem)] transition-[transform,color] duration-300 ease-[var(--ease-out)] group-hover:translate-x-3 group-hover:text-lime">
                 {p.name}
               </span>
               <span className="hidden text-right text-[15px] text-soft sm:block">

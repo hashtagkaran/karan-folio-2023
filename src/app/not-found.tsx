@@ -11,7 +11,7 @@ export default function NotFound() {
         <p className="mt-6 text-xl text-soft">This page doesn&apos;t exist.</p>
         <Link
           href="/"
-          className="mt-10 inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-medium text-paper transition-colors hover:bg-blue"
+          className="mt-10 inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-medium text-paper transition-colors hover:bg-lime hover:text-ink"
         >
           Back home
         </Link>

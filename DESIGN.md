@@ -2,19 +2,21 @@
 
 Mode: **Experience** (portfolio). The work leads, chrome recedes. Persuade on the hero and Shop.
 
-## World
-Calm editorial page. One off-white ground, ink type, a single electric-blue accent. Drama comes from
-scale and one serif-italic phrase per heading, never from extra colours, cards or effects.
+## World (v4, Dec 2026)
+Editorial type on three grounds: warm bone, ink and volt lime. Sections alternate grounds for
+contrast; the italic serif phrase in each heading is the accent. No blue.
 
 ## Tokens (`src/app/globals.css`)
 | Token | Value | Use |
 | --- | --- | --- |
-| `--paper` | `#fbfbf9` | Page ground everywhere except Contact band + footer |
-| `--ink` | `#111111` | Text, primary button, Contact band |
-| `--soft` | `#5c5c58` | Secondary text (6.4:1 on paper) |
-| `--line` | `#e4e4df` | Hairline rules, image placeholders |
-| `--blue` | `#2a2aff` | The only accent: italic heading phrase, hover, cursor, focus, selection |
+| `--bone` | `#f2efe8` | Default ground |
+| `--ink` | `#0e0e0d` | Text on bone; `tone-dark` sections, Connect, footer |
+| `--lime` | `#d4fa3c` | Accent: highlighter under heading `<em>` on bone, `<em>` text on ink, `tone-lime` (Shop), tape, hovers, cursor |
+| `--surface/--text/--soft/--line/--em/--hl/--ui` | per tone | Semantic tokens; `.tone-dark` / `.tone-lime` redefine them |
 | `--ease-out` | `cubic-bezier(0.23,1,0.32,1)` | All UI motion |
+
+Section tone: `<Section tone="light|dark|lime">`. Home order: bone hero, crossed tapes, bone About,
+ink Work, bone Ventures, ink Photography, lime Shop, ink Connect.
 
 ## Type
 - Inter Tight (body + display). Display = 600, tracking -0.04em, line-height 0.95, `.display`.
@@ -26,14 +28,18 @@ scale and one serif-italic phrase per heading, never from extra colours, cards o
 - Sections: `py-24 md:py-36`, head = title left, note right.
 - Lists over cards: rows separated by 1px `--line` rules.
 
-## Motion (one authored moment per page)
-- Cursor (mouse only): ink dot → blue disc on links → labelled disc (`data-cursor="View"`) →
-  white difference lens over `[data-lens]` (hero headline).
-- Hero/page titles rise in once on load; supporting text fades after.
-- One marquee on home (speeds with scroll, pauses offscreen).
-- Work list: project image floats beside the cursor.
-- Everything off under `prefers-reduced-motion`.
+## Motion
+- `html.motion` is set before paint unless reduced motion is on; all scroll motion hangs off it.
+- `[data-rv]` elements get `data-in` when they scroll into view (`fx/Reveal.tsx`):
+  `.mask` slides a heading up, `.up` rises rows/tiles staggered by `--i`, the `<em>` highlighter draws in.
+- Ink/lime sections are `.sheet`: scale up from 0.93 with rounded top as they enter (CSS scroll timeline).
+- Hero drifts up and fades as you scroll away (`.hero-out`).
+- Crossed tapes under the hero (`fx/Tapes.tsx`): two marquees, opposite tilt and direction.
+- Header takes the ground under it (`fx/HeaderTone.tsx`).
+- Cursor: difference dot; lime disc on links; labelled disc; lens over the hero headline.
+- Hovers: lime sweep behind Venture rows, lime title in Work list, highlighter on card titles,
+  portrait goes from greyscale to colour and its lime frame shifts.
 
 ## Don'ts
-No second accent colour, no all-caps display, no eyebrow labels, no 01/02 numbering, no stat-tile rows,
-no card grids for text, no glyphs as icons (use `fx/Star.tsx` or real SVG), no scroll-fade on every section.
+No blue, no fourth colour, no lime text on bone (fails contrast: use the highlighter), no all-caps display,
+no eyebrow labels, no 01/02 numbering, no stat-tile rows, no card grids for text, no glyphs as icons.

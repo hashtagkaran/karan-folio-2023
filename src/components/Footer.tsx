@@ -10,7 +10,7 @@ export function Footer() {
           © <Year /> {profile.name}
         </p>
         <p>{profile.location}</p>
-        <a href={profile.resume} target="_blank" rel="noopener" className="draw hover:text-paper">
+        <a href={profile.resume} target="_blank" rel="noopener" className="draw hover:text-lime">
           Résumé (PDF)
         </a>
       </Container>

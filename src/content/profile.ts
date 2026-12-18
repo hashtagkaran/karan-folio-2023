@@ -14,6 +14,8 @@ export const profile = {
   roles: ["Founder", "Creator", "Product Designer"],
   // Words for the running strips
   marquee: ["Founder", "Creator", "Product designer", "Builder"],
+  // The second, crossing strip: things he makes
+  tape: ["2MP Club", "JavaScriptCode", "Figma plugins", "Design systems", "Photography"],
   headline: "I build products, communities and tools for people who make things.",
   subheadline:
     "Founder of 2MP Club and creator of JavaScriptCode. 5+ years designing and shipping web and mobile products, from first sketch to launch.",

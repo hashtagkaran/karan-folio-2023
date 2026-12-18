@@ -1,21 +1,53 @@
 @import "tailwindcss";
 
 /* One ground, one ink, one accent. */
+/* Three grounds: warm bone, ink and volt lime. Sections pick a tone and the
+   semantic tokens (--surface, --text, --soft, --line, --em) follow it. */
 :root {
-  --paper: #fbfbf9;
-  --ink: #111111;
-  --soft: #5c5c58; /* secondary text, 6.4:1 on paper */
-  --line: #e4e4df;
-  --blue: #2a2aff;
+  --bone: #f2efe8;
+  --ink: #0e0e0d;
+  --lime: #d4fa3c;
+  --surface: var(--bone);
+  --text: var(--ink);
+  --soft: #5e5b54; /* 6.2:1 on bone */
+  --line: #d9d5cb;
+  --em: var(--ink); /* colour of the italic heading phrase */
+  --hl: var(--lime); /* highlighter behind it */
+  --ui: var(--ink); /* focus ring, hovers */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.tone-dark {
+  --surface: var(--ink);
+  --text: var(--bone);
+  --soft: #a8a59c;
+  --line: rgb(242 239 232 / 0.16);
+  --em: var(--lime);
+  --hl: transparent;
+  --ui: var(--lime);
+}
+.tone-lime {
+  --surface: var(--lime);
+  --text: var(--ink);
+  --soft: #3b4710;
+  --line: rgb(14 14 13 / 0.22);
+  --em: var(--ink);
+  --hl: var(--bone);
+  --ui: var(--ink);
+}
+.tone-dark,
+.tone-lime {
+  background: var(--surface);
+  color: var(--text);
 }
 
 @theme inline {
-  --color-paper: var(--paper);
+  --color-paper: var(--bone);
   --color-ink: var(--ink);
+  --color-lime: var(--lime);
+  --color-fg: var(--text);
+  --color-surface: var(--surface);
   --color-soft: var(--soft);
   --color-line: var(--line);
-  --color-blue: var(--blue);
   --font-sans: var(--font-body);
   --font-serif: var(--font-serif);
 }
@@ -23,20 +55,20 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
-  scrollbar-color: var(--ink) var(--paper);
-  caret-color: var(--blue);
+  scrollbar-color: var(--ink) var(--bone);
+  caret-color: var(--ink);
 }
 body {
-  background: var(--paper);
+  background: var(--bone);
   color: var(--ink);
   overflow-x: clip;
 }
 ::selection {
-  background: var(--blue);
-  color: var(--paper);
+  background: var(--lime);
+  color: var(--ink);
 }
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--ui);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -93,7 +125,8 @@ p {
   height: 12px;
   margin: -6px 0 0 -6px;
   border-radius: 999px;
-  background: var(--ink);
+  background: #fff;
+  mix-blend-mode: difference; /* reads on every ground */
   opacity: 0;
   transition: width 350ms var(--ease-out), height 350ms var(--ease-out), margin 350ms var(--ease-out),
     background-color 200ms ease, opacity 200ms ease;
@@ -104,7 +137,7 @@ p {
 .cursor span {
   font-size: 14px;
   font-weight: 600;
-  color: var(--paper);
+  color: var(--ink);
   opacity: 0;
   transition: opacity 150ms ease;
 }
@@ -112,13 +145,17 @@ p {
   width: 40px;
   height: 40px;
   margin: -20px 0 0 -20px;
-  background: var(--blue);
+  background: var(--lime);
+  mix-blend-mode: normal;
+  box-shadow: 0 0 0 1px var(--ink);
 }
 .cursor.is-label {
   width: 92px;
   height: 92px;
   margin: -46px 0 0 -46px;
-  background: var(--blue);
+  background: var(--lime);
+  mix-blend-mode: normal;
+  box-shadow: 0 0 0 1px var(--ink);
 }
 .cursor.is-label span {
   opacity: 1;
@@ -165,11 +202,136 @@ p {
   }
 }
 
-/* One serif-italic phrase per heading carries the accent */
-.display em {
+/* One serif-italic phrase per heading carries the accent: a lime highlighter
+   on light grounds, lime type on ink. */
+.display em,
+.hl {
   font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.015em;
-  color: var(--blue);
+  color: var(--em);
+  padding: 0 0.08em;
+  margin: 0 -0.04em;
+  background: linear-gradient(var(--hl), var(--hl)) 0 86% / 100% 0.3em no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.hl {
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+  margin: 0;
+  background-size: 0 0.3em;
+  transition: background-size 500ms var(--ease-out);
+}
+.group:hover .hl,
+.hl:hover {
+  background-size: 100% 0.3em;
+}
+
+/* ---------- Motion (only when JS adds html.motion) ---------- */
+
+/* Highlighter draws in after the headline rises */
+.motion .rise em,
+.motion [data-rv] em {
+  background-size: 0 0.3em;
+  transition: background-size 900ms var(--ease-out) 450ms;
+}
+.motion .rise em {
+  animation: draw 900ms var(--ease-out) 900ms forwards;
+}
+@keyframes draw {
+  to {
+    background-size: 100% 0.3em;
+  }
+}
+.motion [data-in] em {
+  background-size: 100% 0.3em;
+}
+
+/* Masked line: the heading slides up out of its own box */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.mask > span {
+  display: block;
+}
+.motion .mask > span {
+  transform: translateY(105%);
+  transition: transform 1000ms var(--ease-out);
+}
+.motion [data-in] .mask > span,
+.motion .mask[data-in] > span {
+  transform: none;
+}
+
+/* Rows and tiles: rise and fade, staggered by --i */
+.motion .up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.motion .up[data-in],
+.motion [data-in] .up {
+  opacity: 1;
+  transform: none;
+}
+
+/* Contrast sections arrive like a sheet sliding over the page */
+@supports (animation-timeline: view()) {
+  .motion .sheet {
+    transform-origin: 50% 0;
+    animation: sheet linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+  .motion .hero-out {
+    animation: hero-out linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100svh;
+  }
+}
+@keyframes sheet {
+  from {
+    transform: scale(0.93);
+    border-radius: 56px 56px 0 0;
+  }
+  to {
+    transform: none;
+    border-radius: 0;
+  }
+}
+@keyframes hero-out {
+  to {
+    transform: translateY(-14svh) scale(0.96);
+    opacity: 0.15;
+  }
+}
+
+/* Fill sweeps up behind a row on hover */
+.sweep {
+  background: linear-gradient(var(--lime), var(--lime)) 0 100% / 100% 0 no-repeat;
+  transition: background-size 450ms var(--ease-out);
+}
+.sweep:hover {
+  background-size: 100% 100%;
+}
+
+/* Header takes the ground of the section beneath it (fx/HeaderTone) */
+.site-header {
+  background: rgb(242 239 232 / 0.85);
+  color: var(--ink);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+[data-tone="dark"] .site-header {
+  background: rgb(14 14 13 / 0.85);
+  color: var(--bone);
+}
+[data-tone="lime"] .site-header {
+  background: rgb(212 250 60 / 0.9);
 }
